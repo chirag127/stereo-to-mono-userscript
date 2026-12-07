@@ -28,6 +28,26 @@ Userscript that **converts stereo audio to mono** on any page. Works with `<vide
 - The `AudioContext` is created lazily on the first `video`/`audio` element found. May not capture the very start of a pre-loaded stream.
 - Not tested on embedded players (YouTube embeds, SoundCloud widgets) — those use iframes and are outside the script's scope.
 
-## Install
+## Test
+
+There is no test suite or build. A syntax check is the only offline check:
+
+```sh
+node --check stereo-to-mono.user.js
+```
+
+Manual test: open a page with stereo media, toggle the menu command, and listen.
+
+## Configuration
+
+No settings. Behavior is fixed in the script: `@match *://*/*`, with `https://www.youtube.com/embed/*` excluded.
+
+## Project layout
+
+- `stereo-to-mono.user.js`: the whole userscript (metadata block and code).
+- `okf/`: knowledge bundle (architecture, commands, decisions).
+- `LICENSE`: MIT.
+
+## Install badge
 
 [![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/stereo-to-mono-userscript/main/stereo-to-mono.user.js)
